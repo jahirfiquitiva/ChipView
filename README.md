@@ -1,8 +1,8 @@
 # ChipView
 
-![API](https://img.shields.io/badge/API-16%2B-34bf49.svg)
-[![JitPack](https://jitpack.io/v/jahirfiquitiva/ChipView.svg)](https://jitpack.io/#jahirfiquitiva/ChipView)
-[![Build Status](https://travis-ci.com/jahirfiquitiva/ChipView.svg?branch=main)](https://travis-ci.com/jahirfiquitiva/ChipView)
+![API](https://img.shields.io/badge/API-23%2B-34bf49.svg)
+[![Maven Central](https://img.shields.io/maven-central/v/dev.jahir/ChipView)](https://central.sonatype.com/artifact/dev.jahir/ChipView)
+[![Build](https://github.com/jahirfiquitiva/ChipView/actions/workflows/build.yml/badge.svg)](https://github.com/jahirfiquitiva/ChipView/actions/workflows/build.yml)
 
 Yep, another Material Design Chip view library. Just because no other chip library has been able to provide the simplicity I need (regardless of all their features).
 
@@ -19,25 +19,17 @@ You can download a [sample app here](http://j.mp/ChipViewSample).
 ---
 
 # Including in your project
-Frames is available via JitPack, so getting it as simple as adding it as a dependency, like this:
+ChipView is available on Maven Central, so getting it is as simple as adding it as a dependency in your module `build.gradle` file:
 
-1. Add JitPack repository to your root `build.gradle` file
-```gradle
-allprojects {
-    repositories {
-        maven { url 'https://jitpack.io' }
-    }
-}
-```
-2. Add the dependency in your project `build.gradle` file
 ```gradle
 dependencies {
-    implementation('com.jahirfiquitiva:ChipView:{latest version}@aar') {
-        transitive = true
-    }
+    implementation 'dev.jahir:ChipView:{latest version}'
 }
 ```
-where `{latest version}` corresponds to published version in   [![JitPack](https://jitpack.io/v/jahirfiquitiva/ChipView.svg)](https://jitpack.io/#jahirfiquitiva/ChipView)
+
+where `{latest version}` corresponds to the published version in [![Maven Central](https://img.shields.io/maven-central/v/dev.jahir/ChipView)](https://central.sonatype.com/artifact/dev.jahir/ChipView)
+
+Starting with `1.0.0`, the view lives in the `dev.jahir.chipview` package, so update your imports and layouts from `com.jahirfiquitiva.chip.ChipView` to `dev.jahir.chipview.ChipView`.
 
 
 ## How to implement
@@ -51,7 +43,6 @@ where `{latest version}` corresponds to published version in   [![JitPack](https
 
 [![Follow on GitHub](https://img.shields.io/github/followers/jahirfiquitiva.svg?style=social&label=Follow)](https://github.com/jahirfiquitiva)
 [![Twitter Follow](https://img.shields.io/twitter/follow/jahirfiquitiva.svg?style=social)](https://twitter.com/jahirfiquitiva)
-[![Google+](https://img.shields.io/badge/Follow-Google%2B-ea4335.svg)](https://plus.google.com/+JahirFiquitivaR)
 
 If you found this app/library helpful and want to thank me, you can:
 
