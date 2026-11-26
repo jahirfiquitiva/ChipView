@@ -1,3 +1,5 @@
+<img src="https://github.com/jahirfiquitiva/ChipView/raw/main/art/app_logo.png" width="96" align="right" hspace="20" />
+
 # ChipView
 
 ![API](https://img.shields.io/badge/API-23%2B-34bf49.svg)
