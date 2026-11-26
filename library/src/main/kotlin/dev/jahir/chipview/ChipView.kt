@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.jahirfiquitiva.chip
+package dev.jahir.chipview
 
 import android.content.Context
 import android.content.res.ColorStateList
@@ -24,7 +24,6 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.Icon
 import android.graphics.drawable.RippleDrawable
-import android.os.Build
 import android.util.AttributeSet
 import android.util.Log
 import android.util.TypedValue
@@ -36,7 +35,6 @@ import androidx.annotation.CallSuper
 import androidx.annotation.ColorInt
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
-import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
 import androidx.annotation.StyleRes
 import androidx.cardview.widget.CardView
@@ -175,9 +173,6 @@ open class ChipView @JvmOverloads constructor(
             val properWidth = if (measuredWidth < minWidth) minWidth else measuredWidth
             setMeasuredDimension(properWidth, properHeight)
             if (radius < 0F) radius = (properHeight / 2.0F)
-            // val horPadding = (radius / 2.0F).roundToInt()
-            // setPaddingHorizontal(horPadding)
-            // setPaddingVertical((horPadding / 2.0F).roundToInt())
             if (contentFillsChip) {
                 contentLayout?.minimumWidth = properWidth
                 contentLayout?.minimumHeight = properHeight
@@ -231,14 +226,9 @@ open class ChipView @JvmOverloads constructor(
         textView?.setTypeface(tf, style)
     }
     
-    @Suppress("DEPRECATION")
     @CallSuper
     open fun setTextAppearance(@StyleRes style: Int) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            textView?.setTextAppearance(style)
-        } else {
-            textView?.setTextAppearance(context, style)
-        }
+        textView?.setTextAppearance(style)
     }
     
     @CallSuper
@@ -257,7 +247,6 @@ open class ChipView @JvmOverloads constructor(
         iconView?.setImageBitmap(bitmap)
     }
     
-    @RequiresApi(Build.VERSION_CODES.M)
     @CallSuper
     open fun setIcon(icon: Icon?) {
         iconView?.setImageIcon(icon)
@@ -279,7 +268,6 @@ open class ChipView @JvmOverloads constructor(
         actionIconView?.setImageBitmap(bitmap)
     }
     
-    @RequiresApi(Build.VERSION_CODES.M)
     @CallSuper
     open fun setActionIcon(actionIcon: Icon?) {
         actionIconView?.setImageIcon(actionIcon)
@@ -325,47 +313,8 @@ open class ChipView @JvmOverloads constructor(
         contentLayout?.setPadding(left, top, right, bottom)
     }
     
-    /*
-    fun setPaddingLeft(left: Int) {
-        contentLayout?.setPaddingLeft(left)
-    }
-    
-    fun setPaddingTop(padding: Int) {
-        contentLayout?.setPaddingTop(padding)
-    }
-    
-    fun setPaddingRight(padding: Int) {
-        contentLayout?.setPaddingRight(padding)
-    }
-    
-    fun setPaddingBottom(padding: Int) {
-        contentLayout?.setPaddingBottom(padding)
-    }
-    
-    fun setPaddingHorizontal(padding: Int) {
-        contentLayout?.setPaddingHorizontal(padding)
-    }
-    
-    fun setPaddingVertical(padding: Int) {
-        contentLayout?.setPaddingVertical(padding)
-    }
-    
-    fun setPadding(padding: Int) {
-        contentLayout?.setPadding(padding)
-    }
-    */
     
     private fun internalSetBackground() {
-        val fgResId: Int = try {
-            val attrs = intArrayOf(R.attr.selectableItemBackground)
-            val typedArray = context.obtainStyledAttributes(attrs)
-            val fgRes = typedArray?.getResourceId(0, 0) ?: 0
-            typedArray?.recycle()
-            fgRes
-        } catch (ignored: Exception) {
-            0
-        }
-        
         val bgDrawable: Drawable? = if (strokeWidth > 0) {
             GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
@@ -383,20 +332,13 @@ open class ChipView @JvmOverloads constructor(
             rippleColor
         }
         
-        val fgDrawable: Drawable? = when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP ->
-                RippleDrawable(ColorStateList.valueOf(fgColor), null, bgDrawable)
-            fgResId != 0 -> ContextCompat.getDrawable(context, fgResId)
-            else -> null
-        }
-        
         if (strokeWidth > 0) {
-            super.setCardBackgroundColor(Color.parseColor("#00000000"))
+            super.setCardBackgroundColor(Color.TRANSPARENT)
             super.setBackground(bgDrawable)
         } else {
             super.setCardBackgroundColor(bgColor)
         }
-        foreground = fgDrawable
+        foreground = RippleDrawable(ColorStateList.valueOf(fgColor), null, bgDrawable)
     }
     
     private fun makeActionIconClickable() {
