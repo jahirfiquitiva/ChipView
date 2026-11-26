@@ -13,12 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.jahirfiquitiva.chipview
+package dev.jahir.chipview.app
 
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.jahirfiquitiva.chip.ChipView
+import dev.jahir.chipview.ChipView
 
 class MainActivity : AppCompatActivity() {
     
