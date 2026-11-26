@@ -43,3 +43,12 @@ dependencies {
     api Libs.cardView
     implementation Libs.core
 }
+
+ext {
+    PUBLISH_GROUP_ID = 'dev.jahir'
+    PUBLISH_VERSION = ChipView.versionName
+    PUBLISH_ARTIFACT_ID = 'ChipView'
+}
+
+apply from: '../lib-artifacts.gradle'
+apply from: "${rootProject.projectDir}/scripts/publish-mavencentral.gradle"
