@@ -17,83 +17,100 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
     android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="12dp">
+    android:layout_height="match_parent">
 
-    <dev.jahir.chipview.ChipView
-        android:id="@+id/chip"
-        android:layout_margin="6dp"
-        android:layout_width="wrap_content"
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:chipText="I am Chip"
-        app:cardElevation="0dp" />
+        android:minHeight="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
 
-    <dev.jahir.chipview.ChipView
-        android:id="@+id/icon_chip"
-        android:layout_margin="6dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:chipRadius="8dp"
-        app:chipBgColor="#625"
-        app:chipTextColor="#fff"
-        app:chipText="I am Chip"
-        app:chipIcon="@drawable/ic_palette" />
+    <LinearLayout
+        android:id="@+id/chips"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="12dp">
 
-    <dev.jahir.chipview.ChipView
-        android:id="@+id/icon_chip_text_icon"
-        android:layout_margin="6dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:chipRadius="8dp"
-        app:chipBgColor="#345"
-        app:chipTextColor="#fff"
-        app:chipText="I am Chip with drawable and padding"
-        app:chipTextIconPadding="10dp"
-        app:chipTextIconRight="@drawable/ic_palette"
-        app:chipTextIconTop="@drawable/ic_palette"
-        app:chipTextIconLeft="@drawable/ic_palette"
-        app:chipTextIconBottom="@drawable/ic_palette" />
+        <dev.jahir.chipview.ChipView
+            android:id="@+id/chip"
+            android:layout_margin="6dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:chipText="I am Chip"
+            app:cardElevation="0dp" />
 
-    <dev.jahir.chipview.ChipView
-        android:id="@+id/action_chip"
-        android:layout_margin="6dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:chipText="I am Chip"
-        app:chipActionIcon="@drawable/ic_close"
-        app:cardElevation="2dp"
-        app:chipTextSize="18sp" />
+        <dev.jahir.chipview.ChipView
+            android:id="@+id/icon_chip"
+            android:layout_margin="6dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:chipRadius="8dp"
+            app:chipBgColor="#625"
+            app:chipTextColor="#fff"
+            app:chipText="I am Chip"
+            app:chipIcon="@drawable/ic_palette" />
 
-    <dev.jahir.chipview.ChipView
-        android:id="@+id/stroke_chip"
-        android:layout_margin="6dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:chipText="I am Chip with a really long text and my text will be ellipsized eventually as it reaches the width of the screen. Even in horizontal mode, this view will still be ellipsize because of how long its text is."
-        app:chipBgColor="#8ff"
-        app:chipStrokeWidth="1dp"
-        app:chipStrokeColor="#80000000" />
+        <dev.jahir.chipview.ChipView
+            android:id="@+id/icon_chip_text_icon"
+            android:layout_margin="6dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:chipRadius="8dp"
+            app:chipBgColor="#345"
+            app:chipTextColor="#fff"
+            app:chipText="I am Chip with drawable and padding"
+            app:chipTextIconPadding="10dp"
+            app:chipTextIconRight="@drawable/ic_palette"
+            app:chipTextIconTop="@drawable/ic_palette"
+            app:chipTextIconLeft="@drawable/ic_palette"
+            app:chipTextIconBottom="@drawable/ic_palette" />
 
-    <dev.jahir.chipview.ChipView
-        android:id="@+id/fab_chip"
-        android:layout_margin="16dp"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:minWidth="120dp"
-        app:chipIcon="@drawable/ic_palette"
-        app:chipText="FAB?"
-        app:chipTextColor="#fff"
-        app:chipContentFillsChip="true"
-        app:cardElevation="6dp" />
+        <dev.jahir.chipview.ChipView
+            android:id="@+id/action_chip"
+            android:layout_margin="6dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:chipText="I am Chip"
+            app:chipActionIcon="@drawable/ic_close"
+            app:cardElevation="2dp"
+            app:chipTextSize="18sp" />
 
-    <dev.jahir.chipview.ChipView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        app:cardElevation="6dp"
-        app:chipBgColor="#fff"
-        app:chipText="Centered" />
+        <dev.jahir.chipview.ChipView
+            android:id="@+id/stroke_chip"
+            android:layout_margin="6dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:chipText="I am Chip with a really long text and my text will be ellipsized eventually as it reaches the width of the screen. Even in horizontal mode, this view will still be ellipsize because of how long its text is."
+            app:chipBgColor="#8ff"
+            app:chipStrokeWidth="1dp"
+            app:chipStrokeColor="#80000000" />
+
+        <dev.jahir.chipview.ChipView
+            android:id="@+id/fab_chip"
+            android:layout_margin="16dp"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minWidth="120dp"
+            app:chipIcon="@drawable/ic_palette"
+            app:chipText="FAB?"
+            app:chipTextColor="#fff"
+            app:chipContentFillsChip="true"
+            app:cardElevation="6dp" />
+
+        <dev.jahir.chipview.ChipView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            app:cardElevation="6dp"
+            app:chipBgColor="#fff"
+            app:chipText="Centered" />
+
+    </LinearLayout>
 
 </LinearLayout>
